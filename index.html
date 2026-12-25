@@ -4,147 +4,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MULTI AI</title>
+<title>MULTI AI - Nova</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  padding: 20px;
-  font-family: Arial, sans-serif;
-  background: #0b1020;
-  color: white;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050816;color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ background-image:radial-gradient(circle at top,#172c58,#050816 65%);
 }
-header { text-align: center; padding: 25px 0; }
-h1 { color: #5da9ff; font-size: 34px; }
-header p { color: #b8c5d8; }
-.card {
-  background: #172238;
-  border: 1px solid #34445c;
-  border-radius: 15px;
-  padding: 18px;
-  margin: 20px 0;
+header{
+ padding:22px;text-align:center;
+ border-bottom:1px solid #26385c;
 }
-h2 { color: #5da9ff; }
-textarea {
-  width: 100%;
-  min-height: 110px;
-  padding: 12px;
-  margin: 8px 0;
-  border-radius: 10px;
-  border: 1px solid #52627a;
-  background: #0b1020;
-  color: white;
-  font-size: 15px;
+.logo{font-size:28px;font-weight:bold;color:#56d9ff}
+header p{color:#91a8ca;font-size:12px}
+main{max-width:850px;margin:auto;padding:20px}
+.hero{text-align:center;padding:30px 10px}
+.hero h1{font-size:32px}
+.hero h1 span{color:#56d9ff}
+.hero p{color:#a9b9d2}
+.nova{
+ width:115px;height:115px;border-radius:50%;
+ margin:20px auto;
+ display:flex;align-items:center;justify-content:center;
+ font-size:48px;
+ background:radial-gradient(circle,#56d9ff,#3543a5);
+ box-shadow:0 0 35px #278bff;
 }
-button {
-  width: 100%;
-  padding: 15px;
-  margin-top: 12px;
-  border: none;
-  border-radius: 10px;
-  background: #2878e8;
-  color: white;
-  font-size: 17px;
-  font-weight: bold;
+.panel{
+ background:#101b32;border:1px solid #29436a;
+ border-radius:18px;padding:18px;margin:18px 0;
 }
-.result {
-  white-space: pre-wrap;
-  line-height: 1.6;
-  color: #dce7f7;
+.panel h3{margin-top:0;color:#56d9ff}
+textarea{
+ width:100%;min-height:110px;
+ background:#071124;color:white;
+ border:1px solid #36537c;border-radius:12px;
+ padding:14px;font-size:15px;resize:vertical;
 }
-footer {
-  text-align: center;
-  color: #8491a6;
-  margin: 30px 0;
-  font-size: 12px;
+button{
+ border:0;border-radius:12px;padding:13px 17px;
+ background:linear-gradient(90deg,#168aff,#725bff);
+ color:white;font-weight:bold;margin:7px 3px;
+ cursor:pointer;
 }
+button:hover{opacity:.85}
+#answer{
+ white-space:pre-wrap;line-height:1.6;
+ color:#d5e7ff;min-height:45px;
+}
+.status{color:#8ba5ca;font-size:13px}
+footer{text-align:center;color:#7186a7;padding:25px}
 </style>
 </head>
 <body>
-
 <header>
-<h1>✦ MULTI AI</h1>
-<p>Plusieurs intelligences. Une seule plateforme.</p>
+ <div class="logo">✦ MULTI AI</div>
+ <p>ONE QUESTION. MULTIPLE INTELLIGENCES.</p>
 </header>
 
-<div class="card">
-<h2>Pose ta question</h2>
-<textarea id="question" placeholder="Écris ta question ici..."></textarea>
-</div>
+<main>
+ <section class="hero">
+  <div class="nova">✦</div>
+  <h1>Bienvenue dans <span>MULTI AI</span></h1>
+  <p>Découvrez une nouvelle génération d'intelligence artificielle.</p>
+ </section>
 
-<div class="card">
-<h2>Réponses des intelligences</h2>
-<p>ChatGPT</p>
-<textarea id="chatgpt" placeholder="Colle ici la réponse de ChatGPT..."></textarea>
-<p>Gemini</p>
-<textarea id="gemini" placeholder="Colle ici la réponse de Gemini..."></textarea>
-<p>Claude</p>
-<textarea id="claude" placeholder="Colle ici la réponse de Claude..."></textarea>
-<button onclick="analyser()">Comparer et conclure</button>
-</div>
+ <section class="panel">
+  <h3>✦ Assistant vocal NOVA</h3>
+  <p>Parlez directement à Nova grâce à votre voix.</p>
+  <button onclick="listen()">🎙 Parler à Nova</button>
+  <p id="voiceStatus" class="status">Nova est prête.</p>
+ </section>
 
-<div class="card">
-<h2>Comparaison</h2>
-<div id="comparaison" class="result">Les réponses seront comparées ici.</div>
-</div>
+ <section class="panel">
+  <h3>💬 Votre espace intelligent</h3>
+  <textarea id="question" placeholder="Posez votre question à MULTI AI..."></textarea>
+  <button onclick="askAI()">Analyser ma question</button>
+  <button onclick="clearChat()">Effacer</button>
+ </section>
 
-<div class="card">
-<h2>Conclusion de MULTI AI</h2>
-<div id="conclusion" class="result">La synthèse apparaîtra ici.</div>
-</div>
+ <section class="panel">
+  <h3>🧠 Réponse de MULTI AI</h3>
+  <div id="answer">Vos réponses apparaîtront ici.</div>
+ </section>
 
-<footer>MULTI AI — Prototype version 2</footer>
+ <section class="panel">
+  <h3>🌐 Le système MULTI AI</h3>
+  <p>Notre objectif : réunir plusieurs intelligences artificielles, comparer leurs réponses et produire une synthèse claire.</p>
+  <p class="status">Prototype en développement — Connexion aux IA externes à venir.</p>
+ </section>
+</main>
+
+<footer>MULTI AI © 2026 — Powered by Nova</footer>
 
 <script>
-function analyser() {
-  const question = document.getElementById("question").value.trim();
-  const noms = ["ChatGPT", "Gemini", "Claude"];
-  const ids = ["chatgpt", "gemini", "claude"];
-  const reponses = ids.map(id =>
-    document.getElementById(id).value.trim()
-  );
-
-  if (!question) {
-    alert("Écris d'abord une question.");
-    return;
-  }
-
-  const presentes = reponses
-    .map((texte, i) => ({nom: noms[i], texte}))
-    .filter(item => item.texte.length > 0);
-
-  if (presentes.length < 2) {
-    alert("Ajoute au moins deux réponses pour les comparer.");
-    return;
-  }
-
-  let comparaison = "";
-  presentes.forEach(item => {
-    comparaison += item.nom + " :\n" + item.texte + "\n\n";
-  });
-
-  document.getElementById("comparaison").textContent =
-    comparaison;
-
-  let conclusion =
-    "QUESTION : " + question + "\n\n" +
-    "SYNTHÈSE DES RÉPONSES :\n\n";
-
-  presentes.forEach(item => {
-    conclusion += "• " + item.nom + " : " +
-      item.texte + "\n\n";
-  });
-
-  conclusion +=
-    "À RETENIR : ces réponses sont regroupées pour faciliter " +
-    "leur lecture. Vérifie les points sur lesquels les IA " +
-    "ne sont pas d'accord avant de retenir une conclusion.";
-
-  document.getElementById("conclusion").textContent =
-    conclusion;
+function askAI(){
+ const q=document.getElementById("question").value.trim();
+ const a=document.getElementById("answer");
+ if(!q){a.textContent="Veuillez écrire une question.";return;}
+ a.textContent="Votre question a été enregistrée dans le prototype.\n\nPour obtenir de vraies réponses et comparer plusieurs IA, nous devons connecter les services IA à notre système.";
+}
+function clearChat(){
+ document.getElementById("question").value="";
+ document.getElementById("answer").textContent="Vos réponses apparaîtront ici.";
+}
+function listen(){
+ const status=document.getElementById("voiceStatus");
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Speech){
+  status.textContent="La reconnaissance vocale n'est pas disponible sur ce navigateur.";
+  return;
+ }
+ const recognition=new Speech();
+ recognition.lang="fr-FR";
+ recognition.onstart=()=>status.textContent="Nova vous écoute...";
+ recognition.onresult=(event)=>{
+  const text=event.results[0][0].transcript;
+  document.getElementById("question").value=text;
+  status.textContent="Nova a compris : "+text;
+ };
+ recognition.onerror=()=>status.textContent="Réessayez de parler à Nova.";
+ recognition.start();
 }
 </script>
-
 </body>
 </html>
+
+
 
